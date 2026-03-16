@@ -1,0 +1,62 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: openldap
+  namespace: openldap-poc
+  labels:
+    app: openldap
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openldap
+  template:
+    metadata:
+      labels:
+        app: openldap
+    spec:
+      containers:
+        - name: openldap
+          image: osixia/openldap:1.5.0
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 389       # osixia runs on standard 389, not 1389
+            - containerPort: 636
+          env:
+            - name: LDAP_ORGANISATION
+              value: "Bank"
+            - name: LDAP_DOMAIN
+              value: "bank.com"         # osixia auto-builds dc=bank,dc=com from this
+            - name: LDAP_ADMIN_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: openldap-credentials
+                  key: LDAP_ADMIN_PASSWORD
+          volumeMounts:
+            - name: ldap-data
+              mountPath: /var/lib/ldap         # osixia stores data here
+            - name: ldap-config
+              mountPath: /etc/ldap/slapd.d     # osixia stores config here
+      volumes:
+        - name: ldap-data
+          persistentVolumeClaim:
+            claimName: openldap-data
+        - name: ldap-config
+          emptyDir: {}                  # Config doesn't need to persist for POC
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: openldap-svc
+  namespace: openldap-poc
+spec:
+  selector:
+    app: openldap
+  type: ClusterIP
+  ports:
+    - name: ldap
+      port: 389
+      targetPort: 389         # Now 389, not 1389
+    - name: ldaps
+      port: 636
+      targetPort: 636

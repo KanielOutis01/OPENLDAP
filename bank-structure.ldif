@@ -1,0 +1,67 @@
+
+dn: ou=partners,dc=bank,dc=com
+
+objectClass: organizationalUnit
+
+ou: partners
+
+
+
+dn: ou=PartnerCompanyA,ou=partners,dc=bank,dc=com
+
+objectClass: organizationalUnit
+
+ou: PartnerCompanyA
+
+
+
+dn: cn=admins,ou=PartnerCompanyA,ou=partners,dc=bank,dc=com
+
+objectClass: groupOfNames
+
+cn: admins
+
+member: cn=admin,dc=bank,dc=com
+
+
+
+dn: cn=users,ou=PartnerCompanyA,ou=partners,dc=bank,dc=com
+
+objectClass: groupOfNames
+
+cn: users
+
+member: cn=admin,dc=bank,dc=com
+
+
+
+dn: uid=partneradmin1,ou=PartnerCompanyA,ou=partners,dc=bank,dc=com
+
+objectClass: inetOrgPerson
+
+cn: Partner Admin One
+
+sn: AdminOne
+
+uid: partneradmin1
+
+userPassword: Partner@123
+
+mail: partneradmin1@partnercompanya.com
+
+
+
+dn: uid=orguser1,ou=PartnerCompanyA,ou=partners,dc=bank,dc=com
+
+objectClass: inetOrgPerson
+
+cn: Org User One
+
+sn: UserOne
+
+uid: orguser1
+
+userPassword: OrgUser@123
+
+mail: orguser1@partnercompanya.com
+

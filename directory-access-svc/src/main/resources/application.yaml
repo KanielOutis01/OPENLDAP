@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: directory-access-svc
+  ldap:
+    urls: ldap://openldap-svc.openldap-poc.svc.cluster.local:389
+    base: dc=bank,dc=com
+    username: cn=admin,dc=bank,dc=com
+    password: Admin1234!
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

@@ -1,0 +1,5 @@
+package com.bank.directory_access_svc.model;
+
+public class PartnerUser {
+
+}
